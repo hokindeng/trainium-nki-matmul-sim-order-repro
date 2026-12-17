@@ -1,0 +1,12 @@
+==============================================================================
+nc_matmul float32: device vs nki.simulate vs compiled-program simulation
+versions: {"python": "3.12.3", "numpy": "2.5.5", "nki": "0.8.0+44686950052.g5b291982", "neuronx-cc": "2.29.16866.0+afdc7c06", "nrtpy": "2.36.8+bc66b3e0", "libnrt": "libnrt.so.2.36.8.0"}
+==============================================================================
+device vs nki.simulate                :  43859 of 65536 differ, max 7885 ULP
+device vs compiled-program simulation :  43860 of 65536 differ, max 7885 ULP
+device vs float64 then rounded        :  38909 of 65536 differ, max 12292 ULP
+
+VERDICT: REPRODUCED -- compiled-program simulation differs from the device on 43860/65536 matmul outputs
+2026-Dec-17 07:36:00.467117     8:8     ERROR   ENC:ncclFiniPlugin                          NCCL init error: Error opening libnccom.so, cannot use collective operations! Please set LD_LIBRARY_PATH to library location. Error: libnccom.so: cannot open shared object file: No such file or directory
+Please make sure to install correct version of aws-neuronx-collectives; for detailed installation instructions visit Neuron documentation
+
